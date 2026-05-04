@@ -1,0 +1,27 @@
+// Version: 1.0.0
+type ParamSchema__153926129 =
+  {default : ?Text; description : Text; name : Text; required : Bool};
+type SessionId__1052913375 = Text;
+type SessionRecord__602377491 =
+  {
+    callCount : Nat;
+    sessionId : SessionId__1052913375;
+    windowStart : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+type ToolCategory__846439366 = {#linux; #python};
+type ToolExample__772213231 =
+  {description : Text; input : Text; output : Text; params : [(Text, Text)]};
+type ToolInfo__594680785 =
+  {
+    category : ToolCategory__846439366;
+    description : Text;
+    examples : [ToolExample__772213231];
+    name : Text;
+    paramSchema : [ParamSchema__153926129]
+  };
+actor {
+  stable RATE_LIMIT_PER_MINUTE : Nat;
+  stable var sessions : [(Text, SessionRecord__602377491)];
+  stable toolRegistry : [ToolInfo__594680785]
+};

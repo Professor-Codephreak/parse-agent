@@ -1,0 +1,27 @@
+{
+  "overview": "parse.agent is a unified parsing sandbox and API exposing all 27 Linux and Python parsing tools through an interactive web interface. Users paste text, pick a tool, configure parameters, and see live output. Tools can be chained together. Other agents and callers can invoke any parse tool programmatically via a clean API.",
+  "features": [
+    "All 27 parsing tools: 11 Linux CLI tools (awk, sed, grep, jq, cut, tr, xargs, gawk, yq, xmllint, csvkit) and 16 Python libraries (json, csv, re, BeautifulSoup4, lxml, PyYAML, toml, pandas, ast, parso, pyparsing, PLY, ANTLR4, dateutil, argparse, configparser)",
+    "Interactive sandbox with input area, tool selector, contextual parameter inputs, and formatted output",
+    "Tool chaining: pipe output of one tool to the next in a visual chain builder",
+    "Inline documentation for every tool with examples, parameters, and use case guidance",
+    "Programmatic API: /api/parse, /api/parse/chain, /api/tools endpoints for agent-to-agent calls",
+    "Tool catalog sidebar with categories: Text Manipulation, Structured Data, Web Scraping, Grammars, Utilities",
+    "Parse history sidebar showing last 10 runs with reload capability",
+    "Dark mode toggle, keyboard shortcuts, copy/download output"
+  ],
+  "category": "productivity",
+  "tags": [
+    "parsing",
+    "developer-tools",
+    "sandbox",
+    "api",
+    "agent",
+    "linux",
+    "python",
+    "jq",
+    "awk",
+    "text-processing"
+  ],
+  "last_updated": "2026-05-04T02:33:37.036Z"
+}

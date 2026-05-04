@@ -1,0 +1,95 @@
+type ToolInfo = 
+ record {
+   category: ToolCategory;
+   description: text;
+   examples: vec ToolExample;
+   name: text;
+   paramSchema: vec ParamSchema;
+ };
+type ToolExample = 
+ record {
+   description: text;
+   input: text;
+   output: text;
+   params: vec record {
+                 text;
+                 text;
+               };
+ };
+type ToolCategory = 
+ variant {
+   linux;
+   python;
+ };
+type RateLimitInfo = 
+ record {
+   callsThisMinute: nat;
+   limitPerMinute: nat;
+   remaining: nat;
+ };
+type ParseStatus = 
+ variant {
+   error;
+   invalidParams;
+   ok;
+   rateLimited;
+   timeout;
+   toolNotFound;
+ };
+type ParseResult = 
+ record {
+   durationMs: nat;
+   errorMessage: opt text;
+   output: opt text;
+   status: ParseStatus;
+ };
+type ParseResponse = 
+ record {
+   rateLimit: RateLimitInfo;
+   result: ParseResult;
+ };
+type ParseRequest = 
+ record {
+   input: text;
+   params: vec record {
+                 text;
+                 text;
+               };
+   tool: text;
+ };
+type ParamSchema = 
+ record {
+   default: opt text;
+   description: text;
+   name: text;
+   required: bool;
+ };
+type ChainStepResult = 
+ record {
+   durationMs: nat;
+   errorMessage: opt text;
+   output: opt text;
+   status: ParseStatus;
+   step: nat;
+   tool: text;
+ };
+type ChainStep = 
+ record {
+   input: text;
+   params: vec record {
+                 text;
+                 text;
+               };
+   tool: text;
+ };
+type ChainResponse = 
+ record {
+   rateLimit: RateLimitInfo;
+   results: vec ChainStepResult;
+ };
+service : {
+  getTool: (name: text) -> (opt ToolInfo) query;
+  getTools: () -> (vec ToolInfo) query;
+  parse: (req: ParseRequest, sessionId: text) -> (ParseResponse);
+  parseChain: (steps: vec ChainStep, sessionId: text) -> (ChainResponse);
+}
